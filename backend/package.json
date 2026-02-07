@@ -1,0 +1,80 @@
+{
+	"name": "aegis-backend",
+	"version": "1.0-ALPHA",
+	"description": "Aegis backend the best NOC for your network",
+	"author": "Sebastian Cheikh",
+	"private": false,
+	"license": "AGPL-3.0-or-later",
+	"scripts": {
+		"build": "nest build",
+		"start": "nest start",
+		"start:dev": "nest start --watch",
+		"start:debug": "nest start --debug --watch",
+		"start:prod": "node dist/main",
+		"format": "pnpm exec biome check --write",
+		"db:generate:main": "drizzle-kit generate --config=drizzle.main.config.ts",
+		"db:migrate:main": "drizzle-kit migrate --config=drizzle.main.config.ts",
+		"db:push:main": "drizzle-kit push --config=drizzle.main.config.ts",
+		"db:generate:uptime": "drizzle-kit generate --config=drizzle.uptime.config.ts",
+		"db:migrate:uptime": "drizzle-kit migrate --config=drizzle.uptime.config.ts",
+		"db:push:uptime": "drizzle-kit push --config=drizzle.uptime.config.ts",
+		"db:studio:main": "drizzle-kit studio --config=drizzle.main.config.ts",
+		"db:studio:uptime": "drizzle-kit studio --config=drizzle.uptime.config.ts"
+	},
+	"dependencies": {
+		"@fastify/compress": "^8.3.1",
+		"@fastify/cookie": "^11.0.2",
+		"@fastify/helmet": "^13.0.2",
+		"@fastify/static": "^9.0.0",
+		"@nestjs/common": "^11.0.1",
+		"@nestjs/config": "^4.0.2",
+		"@nestjs/core": "^11.0.1",
+		"@nestjs/jwt": "^11.0.2",
+		"@nestjs/passport": "^11.0.5",
+		"@nestjs/platform-fastify": "^11.1.13",
+		"@nestjs/swagger": "^11.2.6",
+		"@nestjs/throttler": "^6.5.0",
+		"bcrypt": "^6.0.0",
+		"class-transformer": "^0.5.1",
+		"class-validator": "^0.14.3",
+		"drizzle-orm": "^0.45.1",
+		"fastify": "^5.7.4",
+		"nodemailer": "^8.0.0",
+		"passport": "^0.7.0",
+		"passport-jwt": "^4.0.1",
+		"passport-local": "^1.0.0",
+		"pg": "^8.18.0",
+		"reflect-metadata": "^0.2.2",
+		"rxjs": "^7.8.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.13",
+		"@nestjs/cli": "^11.0.0",
+		"@swc/cli": "^0.7.10",
+		"@swc/core": "^1.15.11",
+		"@types/bcrypt": "^6.0.0",
+		"@types/node": "^22.10.7",
+		"@types/nodemailer": "^7.0.9",
+		"@types/passport-local": "^1.0.38",
+		"@types/pg": "^8.16.0",
+		"drizzle-kit": "^0.31.8",
+		"typescript": "^5.7.3"
+	},
+	"jest": {
+		"moduleFileExtensions": [
+			"js",
+			"json",
+			"ts"
+		],
+		"rootDir": "src",
+		"testRegex": ".*\\.spec\\.ts$",
+		"transform": {
+			"^.+\\.(t|j)s$": "ts-jest"
+		},
+		"collectCoverageFrom": [
+			"**/*.(t|j)s"
+		],
+		"coverageDirectory": "../coverage",
+		"testEnvironment": "node"
+	}
+}
